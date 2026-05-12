@@ -20,38 +20,28 @@ function hslToHex(h, s, l) {
 }
 
 
-const canvas = document.querySelector("#canvas");
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
 
-const height = 2;
-const width = 2;
-const grid = 360;
 
-canvas.style.width = grid + "px";
-canvas.style.height = grid + "px";
-canvas.style.backgroundColor = "gray";
-canvas.style.position = "relative";
-canvas.style.zIndex = "-1px";
+const h = 1;
+const w = 1;
+const height = 720;
+const width = 720;
+
+canvas.width = width;
+canvas.height = height;
 
 canvas.addEventListener("click", ()=>{
     let input = document.querySelector("#input").value;
-    console.log(input)
     createCanvas(input)
 })
 
 function createCanvas(hue){
-    for (let i = 0; i < grid; i+= width){
-        for (let j = 0; j < grid; j+= height){
-            let auxgrid = document.createElement("div");
-            auxgrid.style.height = height + "px";
-            auxgrid.style.width = width + "px";
-            auxgrid.style.top = i + "px";
-            auxgrid.style.left = j + "px";
-            auxgrid.style.border = "1px";
-            auxgrid.style.borderColor = "black";
-            auxgrid.style.backgroundColor = hslToHex(eval(hue),50,50);
-            auxgrid.style.position = "absolute";
-
-            canvas.appendChild(auxgrid);
+    for (let i = 0; i < width; i+= w){
+        for (let j = 0; j < height; j+= h){
+            ctx.fillStyle = hslToHex(eval(hue), 50, 50);
+            ctx.fillRect(j, i, width, height);
         }
     }
 }
